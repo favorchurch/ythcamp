@@ -276,7 +276,8 @@
       Ticket box = front end for the Favor Church events system (Event Tickets Plus + WooCommerce).
       "Get tickets" sends the chosen quantities to events.favor.church, which continues the usual
       flow there: attendee details, then checkout. The prices below match the events page (Full ₱3,000,
-      Partial ₱1,500); availability loads live from that system. IDs: event 80568, Full ticket 80571, Partial ticket 80574.
+      Partial ₱1,500 for both installments); availability loads live from that system.
+      IDs: event 80568, Full ticket 80571, Partial (First Installment) 80574, Partial (Last Installment) 80628.
     -->
     <form class="ticket-box" id="ticket-form" method="post" action="https://events.favor.church/event-cart"
           data-api="https://events.favor.church/wp-json/tribe/tickets/v1/tickets/" data-post-id="80568" aria-labelledby="tickets-title">
@@ -292,13 +293,25 @@
         </div>
       </div>
 
-      <div class="ticket-row" data-ticket-id="80574" data-label="Partial">
+      <div class="ticket-row" data-ticket-id="80574" data-label="Partial (First Installment)">
         <span class="ticket-name">Partial</span>
+        <span class="ticket-sub">(First Installment)</span>
         <span class="ticket-price">₱1,500.00</span>
         <div class="stepper">
-          <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Partial ticket">-</button>
+          <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Partial (First Installment) ticket">-</button>
           <output class="step-count" aria-live="polite">0</output>
-          <button type="button" class="step-btn" data-step="1" aria-label="Add one Partial ticket">+</button>
+          <button type="button" class="step-btn" data-step="1" aria-label="Add one Partial (First Installment) ticket">+</button>
+        </div>
+      </div>
+
+      <div class="ticket-row" data-ticket-id="80628" data-label="Partial (Last Installment)">
+        <span class="ticket-name">Partial</span>
+        <span class="ticket-sub">(Last Installment)</span>
+        <span class="ticket-price">₱1,500.00</span>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Partial (Last Installment) ticket">-</button>
+          <output class="step-count" aria-live="polite">0</output>
+          <button type="button" class="step-btn" data-step="1" aria-label="Add one Partial (Last Installment) ticket">+</button>
         </div>
       </div>
 
@@ -318,7 +331,7 @@
     <!-- Next step after registering: parents upload the signed consent form and proof of payment on the events site -->
     <a class="btn-consent" href="https://events.favor.church/ythcamp-consent">
       <svg class="btn-consent-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4M7 9l5-5 5 5M4.5 14v6h15v-6"/></svg>
-      <span>Submit Consent Form and Proof of Payment</span>
+      <span>Submit Consent Form</span>
     </a>
 
     <p class="welcome">We can’t wait to welcome them<br> to YTH Camp 2027!</p>

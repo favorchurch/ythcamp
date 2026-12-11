@@ -60,8 +60,8 @@ document.querySelectorAll('.marquee-track').forEach((track) => {
     fetch(api + row.dataset.ticketId, { mode: 'cors' })
       .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
       .then((ticket) => {
-        // The events feed reports ₱0 for these WooCommerce tickets even though the events page charges
-        // ₱3,000 / ₱1,500, so its price is only used when it's above zero; otherwise the HTML price stays.
+        // The events feed can report ₱0 for a WooCommerce ticket even though the events page charges for it
+        // (the Full ticket does), so its price is only used when it's above zero; otherwise the HTML price stays.
         const value = Number(ticket.cost_details && ticket.cost_details.values && ticket.cost_details.values[0]);
         if (value > 0) {
           row.querySelector('.ticket-price').textContent = peso(value);

@@ -344,19 +344,27 @@ main > section{overflow-x:clip}
 .tickets-lead{margin-top:calc(14 * var(--u));padding-inline:calc(20 * var(--u));font:800 calc(32 * var(--u))/1.16 var(--f-sans)}
 .tickets-lead strong{font-weight:800;text-transform:uppercase}
 
-.ticket-box{position:relative;width:calc(1008 * var(--u));height:calc(479 * var(--u));margin:calc(53 * var(--u)) auto 0;padding-top:calc(37 * var(--u));background:var(--peri);color:var(--cream);font-family:var(--f-sans);font-weight:900;letter-spacing:-.054em}
+.ticket-box{position:relative;width:calc(1008 * var(--u));height:calc(630 * var(--u));margin:calc(53 * var(--u)) auto 0;padding-top:calc(37 * var(--u));background:var(--peri);color:var(--cream);font-family:var(--f-sans);font-weight:900;letter-spacing:-.054em}
 .ticket-title{font:900 calc(59 * var(--u))/1.13 var(--f-sans);text-transform:uppercase;letter-spacing:-.054em}
-.ticket-row{position:absolute;left:calc(58 * var(--u));width:calc(875 * var(--u));display:grid;grid-template-columns:1fr auto calc(117 * var(--u));column-gap:calc(134 * var(--u));align-items:center;font-size:calc(54 * var(--u));line-height:1.13;text-align:left}
+/* One row per ticket (Full, then the two Partial installments): name, price and stepper share the first line.
+   A ticket sold in installments adds a smaller second line (.ticket-sub) under its name and price, so the
+   Partial rows are ~94 tall against 61 for Full. Tops, the rule and the button are placed by hand, as in the
+   rest of this frame: rows 24 apart, last row to rule 54, rule to button 25, button to box edge 30. */
+.ticket-row{position:absolute;left:calc(58 * var(--u));width:calc(875 * var(--u));display:grid;grid-template-columns:1fr auto calc(117 * var(--u));grid-template-areas:"name price step" "sub sub step";column-gap:calc(134 * var(--u));row-gap:calc(2 * var(--u));align-items:center;font-size:calc(54 * var(--u));line-height:1.13;text-align:left}
 .ticket-row:nth-of-type(1){top:calc(130 * var(--u))}
 .ticket-row:nth-of-type(2){top:calc(215 * var(--u))}
-.stepper{display:flex;align-items:center;justify-content:space-between}
+.ticket-row:nth-of-type(3){top:calc(333 * var(--u))}
+.ticket-name{grid-area:name}
+.ticket-sub{grid-area:sub;font-size:calc(28 * var(--u));line-height:1.1}
+.ticket-price{grid-area:price}
+.stepper{grid-area:step;display:flex;align-items:center;justify-content:space-between}
 .step-btn{appearance:none;border:0;background:none;color:inherit;font:inherit;line-height:1;padding:0 calc(4 * var(--u));cursor:pointer;border-radius:6px;transition:opacity .15s,background-color .15s}
 .step-btn:hover{background-color:rgba(249,246,213,.15)}
 .step-btn:disabled{opacity:.7;cursor:default;background:none}
 .step-count{min-width:calc(40 * var(--u));text-align:center;font-variant-numeric:tabular-nums}
 .is-sold-out .ticket-price{opacity:.8}
-.ticket-rule{position:absolute;left:calc(98 * var(--u));top:calc(330 * var(--u));width:calc(781 * var(--u));margin:0;border:0;border-top:calc(3 * var(--u)) solid rgba(249,246,213,.53)}
-.btn-tickets{position:absolute;left:calc(287 * var(--u));top:calc(358 * var(--u));width:calc(403 * var(--u));height:calc(91 * var(--u));display:flex;align-items:center;justify-content:center;padding:0;border:0;appearance:none;cursor:pointer;background:var(--olive);color:var(--cream);font:900 calc(59 * var(--u))/1 var(--f-sans);letter-spacing:-.054em;text-transform:uppercase;text-decoration:none;transition:background-color .15s,transform .15s}
+.ticket-rule{position:absolute;left:calc(98 * var(--u));top:calc(481 * var(--u));width:calc(781 * var(--u));margin:0;border:0;border-top:calc(3 * var(--u)) solid rgba(249,246,213,.53)}
+.btn-tickets{position:absolute;left:calc(287 * var(--u));top:calc(509 * var(--u));width:calc(403 * var(--u));height:calc(91 * var(--u));display:flex;align-items:center;justify-content:center;padding:0;border:0;appearance:none;cursor:pointer;background:var(--olive);color:var(--cream);font:900 calc(59 * var(--u))/1 var(--f-sans);letter-spacing:-.054em;text-transform:uppercase;text-decoration:none;transition:background-color .15s,transform .15s}
 .btn-tickets:hover{background-color:#677a48;transform:translateY(-2px)}
 .btn-tickets.is-loading{cursor:progress;opacity:.85;transform:none}
 .ticket-note{margin:calc(16 * var(--u)) auto 0;padding-inline:calc(20 * var(--u));font:800 calc(28 * var(--u))/1.2 var(--f-sans);color:var(--brown)}
@@ -469,6 +477,7 @@ main > section{overflow-x:clip}
   .ticket-box{width:auto;height:auto;margin:calc(28 * var(--u)) calc(14 * var(--u)) 0;padding:calc(24 * var(--u)) calc(18 * var(--u)) calc(26 * var(--u))}
   .ticket-title{font-size:calc(30 * var(--u))}
   .ticket-row{position:static;width:auto;margin-top:calc(14 * var(--u));grid-template-columns:1fr auto auto;column-gap:calc(16 * var(--u));font-size:calc(24 * var(--u))}
+  .ticket-sub{font-size:calc(16 * var(--u))}
   .stepper{gap:calc(6 * var(--u))}
   .step-btn{min-width:36px;min-height:36px;padding:0}
   .step-count{min-width:calc(24 * var(--u))}
