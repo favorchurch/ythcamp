@@ -54,14 +54,16 @@ document.querySelectorAll('.marquee-track').forEach((track) => {
     render(row);
   });
 
-  // Live prices + availability from the events system (falls back to the amounts in the HTML).
+  // Live availability (and price, when the events system reports one) from the events system.
   const api = form.dataset.api;
   rows.forEach((row) => {
     fetch(api + row.dataset.ticketId, { mode: 'cors' })
       .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
       .then((ticket) => {
-        const value = ticket.cost_details && ticket.cost_details.values && ticket.cost_details.values[0];
-        if (value !== undefined && !Number.isNaN(Number(value))) {
+        // The events feed reports ₱0 for these WooCommerce tickets even though the events page charges
+        // ₱3,000 / ₱1,500, so its price is only used when it's above zero; otherwise the HTML price stays.
+        const value = Number(ticket.cost_details && ticket.cost_details.values && ticket.cost_details.values[0]);
+        if (value > 0) {
           row.querySelector('.ticket-price').textContent = peso(value);
         }
         // Sold out only when the system says so. (Note: "on_sale" in this API means
