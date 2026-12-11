@@ -12,10 +12,65 @@
   <meta name="theme-color" content="#4d3d35">
   <link rel="preload" href="fonts/patua-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="images/logo-hero.png" as="image">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<!-- ============ HEADER (same as favor.church) ============ -->
+<header class="fc-header">
+  <div class="fc-bar">
+    <div class="fc-left">
+      <a class="fc-logo" href="https://favor.church/">
+        <img src="images/favor-logo-white.png" alt="Favor Church" width="46" height="51">
+      </a>
+      <div class="fc-campus" id="fc-campus">
+        <button type="button" class="fc-campus__btn" aria-expanded="false" aria-controls="fc-campus-menu" aria-label="Select campus, current: Manila">
+          <span class="fc-campus__code">MNL</span>
+          <svg class="fc-campus__chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="fc-campus__menu" id="fc-campus-menu">
+          <li><a class="fc-campus__opt" href="https://favor.church/mnl" aria-current="true"><span>Manila</span><svg class="fc-campus__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="fc-campus__opt" href="https://favor.church/qc"><span>Quezon City</span><svg class="fc-campus__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="fc-campus__opt" href="https://favor.church/bne/"><span>Brisbane</span><svg class="fc-campus__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="fc-campus__opt" href="https://favor.church/sel/"><span>Seoul</span><svg class="fc-campus__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <button type="button" class="fc-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="fc-menu">
+      <span class="fc-menu-word" aria-hidden="true">MENU</span>
+      <svg class="fc-menu-icon" viewBox="0 0 497.4 280.6" aria-hidden="true"><path d="M30.5 .5h436.4c16.6 0 30 13.4 30 30v21.6c0 16.6-13.4 30-30 30H30.5c-16.6 0-30-13.4-30-30V30.5C.5 13.9 13.9 .5 30.5 .5z"/><path d="M186.8 198.5h280.1c16.6 0 30 13.4 30 30v21.6c0 16.6-13.4 30-30 30H186.8c-16.6 0-30-13.4-30-30v-21.6c0-16.6 13.4-30 30-30z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="fc-menu" id="fc-menu">
+  <div class="fc-menu__scrim" data-menu-close></div>
+  <div class="fc-menu__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button type="button" class="fc-menu__close" aria-label="Close menu" data-menu-close>
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <h2 class="fc-menu__title">LOCATIONS</h2>
+    <ul class="fc-menu__list">
+      <li><a href="https://favor.church/mnl/">Manila</a></li>
+      <li><a href="https://favor.church/bne/">Brisbane</a></li>
+      <li><a href="https://favor.church/sel">Seoul</a></li>
+      <li><a href="https://favor.church/mnl/ciw">CIW</a></li>
+    </ul>
+    <h2 class="fc-menu__title fc-menu__title--give">GIVE</h2>
+    <ul class="fc-menu__inline">
+      <li><a href="https://give.favor.church/mnl/">Manila</a></li>
+      <li><a href="https://give.favor.church/bne/">Brisbane</a></li>
+      <li><a href="https://give.favor.church/sel">Seoul</a></li>
+    </ul>
+    <h2 class="fc-menu__title fc-menu__title--about"><a href="https://favor.church/mnl/about">Who We Are</a></h2>
+    <div class="fc-menu__social">
+      <a href="https://www.instagram.com/favor.church" aria-label="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+      <a href="mailto:info@favor.church" aria-label="Email info@favor.church"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"/></svg></a>
+    </div>
+  </div>
+</div>
 
 <main>
 
@@ -61,6 +116,13 @@
       <figure class="ph crowd"><img src="images/crowd-strip.jpg" alt="Campers in white shirts during an activity" width="1074" height="179" loading="lazy"></figure>
 
       <div class="believe">
+        <!-- Moving background (the video from the Canva layout). js/main.js plays it while it's on screen;
+             phones get a lighter file. The poster is the same frame the video starts on. -->
+        <video class="believe-video" muted loop playsinline preload="none" poster="images/believe-bg.jpg"
+               aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback>
+          <source src="videos/believe-bg.mp4" type="video/mp4" media="(min-width: 761px)">
+          <source src="videos/believe-bg-mobile.mp4" type="video/mp4">
+        </video>
         <p class="believe-text">We believe these three days can be the beginning of something much bigger.</p>
       </div>
     </div>
@@ -205,7 +267,7 @@
 
     <h2 id="adventure-title" class="adventure">
       <span class="visually-hidden">Their next big adventure starts here</span>
-      <img src="images/type/adventure.svg" alt="" width="1370" height="613">
+      <img src="images/type/adventure.svg" alt="" width="1366" height="575">
     </h2>
 
     <p class="tickets-lead"><strong>Ready to be a part of it?</strong><br>Secure your child’s spot by completing the registration form below.</p>
@@ -309,6 +371,29 @@
   </section>
 
 </main>
+
+<!-- ============ FOOTER (same as favor.church) ============
+     Social icons: Font Awesome Free 5.15.4, https://fontawesome.com/license/free (icons CC BY 4.0) -->
+<footer class="fc-footer">
+  <div class="fc-footer__top">
+    <a class="fc-footer__logo" href="https://favor.church/"><img src="images/favor-logo-white.png" alt="Favor Church" width="80" height="88" loading="lazy"></a>
+    <ul class="fc-social">
+      <li><a href="https://www.facebook.com/favor.mnl" aria-label="Facebook"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg></a></li>
+      <li><a href="https://www.youtube.com/favorchurchtv/" aria-label="YouTube"><svg viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a></li>
+      <li><a href="https://www.instagram.com/favor.church" aria-label="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li>
+      <li><a href="https://www.tiktok.com/@favor.church" aria-label="TikTok"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a></li>
+      <li><a href="https://kumu.live/favor.church" aria-label="Kumu"><svg class="fc-kumu" viewBox="0 0 400 119.64" aria-hidden="true"><path fill-rule="evenodd" d="M0.422 59.375 L 0.893 118.750 7.865 119.321 C 21.527 120.439,23.214 119.121,23.214 107.327 C 23.214 100.133,24.064 96.160,25.936 94.607 C 29.172 91.922,28.871 91.665,40.211 106.794 L 49.172 118.750 61.218 119.279 C 77.790 120.006,77.764 118.460,60.799 94.762 C 43.603 70.739,43.832 75.232,58.929 58.036 C 74.704 40.066,74.710 39.286,59.087 39.286 L 46.745 39.286 36.109 50.893 C 30.259 57.277,24.965 62.500,24.344 62.500 C 23.723 62.500,23.214 48.438,23.214 31.250 L 23.214 0.000 11.583 0.000 L -0.048 0.000 0.422 59.375 M217.106 40.242 C 213.530 42.107,211.312 42.384,210.052 41.124 C 209.041 40.113,203.538 39.286,197.823 39.286 L 187.432 39.286 187.912 79.018 L 188.393 118.750 199.107 118.750 L 209.821 118.750 210.714 93.486 C 211.723 64.942,213.451 60.714,224.107 60.714 C 234.142 60.714,235.355 63.999,235.631 91.909 C 235.903 119.537,235.919 119.573,247.622 119.616 C 261.082 119.665,260.714 120.439,260.714 92.050 C 260.714 63.682,261.857 60.714,272.781 60.714 C 282.943 60.714,283.929 63.471,283.929 91.901 C 283.929 120.456,283.555 119.665,297.021 119.616 C 309.467 119.570,309.315 119.993,308.640 87.297 C 308.082 60.255,307.717 57.524,303.838 51.284 C 294.302 35.946,270.707 32.785,257.576 45.085 C 253.880 48.547,253.361 48.617,251.326 45.917 C 245.607 38.331,226.764 35.205,217.106 40.242 M95.909 40.401 C 92.867 43.442,94.624 95.326,98.018 102.679 C 105.116 118.058,125.849 125.347,138.647 116.962 C 142.973 114.128,143.510 114.110,144.989 116.754 C 146.971 120.294,162.902 120.800,165.673 117.411 C 166.806 116.024,167.397 100.972,167.231 77.679 L 166.964 40.179 154.911 39.651 L 142.857 39.123 142.646 61.972 C 142.529 74.539,142.585 85.916,142.770 87.253 C 143.282 90.967,135.590 98.214,131.137 98.214 C 121.211 98.214,119.705 94.154,119.208 66.071 L 118.750 40.179 107.962 39.657 C 102.029 39.370,96.605 39.704,95.909 40.401 M329.837 40.401 C 327.834 42.404,328.386 91.224,330.498 98.829 C 335.300 116.124,358.498 126.186,372.466 117.034 C 376.739 114.234,377.242 114.227,379.225 116.940 C 380.827 119.130,383.608 119.729,390.238 119.310 L 399.107 118.750 399.588 79.018 L 400.068 39.286 388.427 39.286 L 376.786 39.286 376.786 64.367 C 376.786 91.374,374.316 98.214,364.565 98.214 C 355.179 98.214,353.628 93.851,353.137 66.071 L 352.679 40.179 341.891 39.657 C 335.958 39.370,330.534 39.704,329.837 40.401"/></svg></a></li>
+      <li><a href="mailto:info@favor.church" aria-label="Email info@favor.church"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="fc-footer__bottom">
+    <hr class="fc-footer__rule">
+    <div class="fc-footer__row">
+      <p class="fc-footer__copy">© <span data-year>2026</span> Favor Church | <a href="https://favor.church/privacy-policy">Privacy Policy</a></p>
+      <p class="fc-footer__campuses"><a href="https://favor.church/mnl">MNL</a> | <a href="https://favor.church/bne/">BNE</a> | <a href="https://favor.church/sel">SEL</a></p>
+    </div>
+  </div>
+</footer>
 
 <script src="js/main.js" defer></script>
 </body>
