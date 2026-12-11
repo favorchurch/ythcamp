@@ -19,6 +19,8 @@
 @font-face{font-family:"Archivo";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/archivo-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Archivo";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/archivo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Archivo";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/archivo-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Inter (variable): the favor.church header font */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2-variations"),url(../fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* ---------- Tokens ---------- */
 :root{
@@ -35,6 +37,8 @@
   --f-slab:"Patua One","Rockwell",Georgia,serif;
   --f-sans:"Figtree","Helvetica Neue",Arial,sans-serif;
   --f-text:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-inter:"Inter","Helvetica Neue",Lato,Helvetica,Arial,sans-serif;
+  --hdr-h:66px;
 
   /* 1 design px. Caps at 1.2px so huge screens don't get comically large type. */
   --u:min(calc(100vw / 1366), 1.2px);
@@ -42,7 +46,7 @@
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--hdr-h)}
 body{margin:0;background:var(--brown);color:var(--cream);font-family:var(--f-sans);font-weight:800;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,iframe{display:block;max-width:100%}
 h1,h2,h3,p,figure,blockquote{margin:0}
@@ -51,6 +55,104 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* =========================================================
+   SITE HEADER (copied from favor.church: black sticky bar, logo,
+   campus picker, MENU + icon opening the right-hand panel)
+   ========================================================= */
+.fc-header{position:sticky;top:0;z-index:900;height:var(--hdr-h);background:#000;color:#fff;font-family:var(--f-inter);font-weight:400;-webkit-font-smoothing:antialiased}
+.fc-bar{display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 30px 0 10px}
+.fc-left{display:flex;align-items:center;min-width:0}
+.fc-logo{display:block;flex:none;line-height:0}
+.fc-logo img{width:46px;height:51px;max-width:none}
+.fc-campus{position:relative;display:inline-flex;align-items:center;margin-left:16px;padding-left:16px;border-left:1px solid rgba(255,255,255,.28);white-space:nowrap}
+.fc-campus__btn{display:inline-flex;align-items:center;gap:7px;padding:6px 2px;border:0;background:none;color:#fff;font:600 12px/1 var(--f-inter);letter-spacing:.09em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fc-campus__btn:hover .fc-campus__code{opacity:.8}
+.fc-campus__chev{width:9px;height:9px;flex:none;opacity:.9;transition:transform .2s}
+.fc-campus.is-open .fc-campus__chev{transform:rotate(180deg)}
+.fc-campus__menu{position:absolute;top:calc(100% + 10px);left:-8px;z-index:2;min-width:158px;margin:0;padding:8px;list-style:none;background:#fff;border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.2),0 3px 10px rgba(0,0,0,.1);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.fc-campus.is-open .fc-campus__menu{opacity:1;visibility:visible;transform:none}
+.fc-campus__opt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 13px;border-radius:10px;color:#1a1a1a;font:600 12px/1 var(--f-inter);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;transition:background-color .15s}
+.fc-campus__opt:hover{background:#f5f1eb}
+.fc-campus__opt[aria-current]{background:#fceee3}
+.fc-campus__check{width:14px;height:14px;flex:none;color:#f05a28;opacity:0}
+.fc-campus__opt[aria-current] .fc-campus__check{opacity:1}
+.fc-menu-btn{display:inline-flex;align-items:center;gap:30px;margin:0;padding:4px 0;border:0;background:none;color:#fff;cursor:pointer;font:700 20px/26px var(--f-inter);letter-spacing:-.8px;-webkit-tap-highlight-color:transparent}
+.fc-menu-icon{display:block;width:35px;height:auto;fill:currentColor}
+.fc-header :focus-visible,.fc-menu :focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Menu panel */
+.fc-menu{position:fixed;inset:0;z-index:1000;display:flex;justify-content:flex-end;visibility:hidden;transition:visibility 0s linear .5s}
+.fc-menu.is-open{visibility:visible;transition:none}
+.fc-menu__scrim{position:absolute;inset:0;background:rgba(0,0,0,.8);opacity:0;transition:opacity .4s}
+.fc-menu.is-open .fc-menu__scrim{opacity:1}
+.fc-menu__panel{position:relative;width:400px;max-width:100%;height:100%;overflow-y:auto;padding:40px 24px;background:#000;color:#fff;text-align:center;font-family:var(--f-inter);font-weight:400;-webkit-font-smoothing:antialiased;transform:translateX(100%);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.fc-menu.is-open .fc-menu__panel{transform:none}
+.fc-menu__close{position:absolute;top:30px;right:26px;width:18px;height:18px;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+.fc-menu__close svg{display:block;width:18px;height:18px}
+.fc-menu__title{margin:0;color:#fff;font:700 22px/22px var(--f-inter)}
+.fc-menu__title a{color:inherit;text-decoration:none}
+.fc-menu__title--give{margin-top:39px}
+.fc-menu__title--about{margin-top:28px}
+.fc-menu__list,.fc-menu__inline{margin:0;padding:10px 0 0;list-style:none}
+.fc-menu__list a,.fc-menu__inline a{color:#fff;font-size:20px;line-height:30px;text-decoration:none}
+.fc-menu__list a{display:block}
+.fc-menu__inline{display:flex;justify-content:center}
+.fc-menu__inline li+li{margin-left:8px;padding-left:8px;border-left:1px solid #ddd}
+.fc-menu__social{display:flex;justify-content:center;gap:5px;margin-top:22px;padding-right:12px}
+.fc-menu__social a{display:grid;place-items:center;width:44px;height:44px;color:#fff;border-radius:10%}
+.fc-menu__social svg{width:auto;height:22px;fill:currentColor}
+.fc-menu a:hover{opacity:.7}
+html.fc-lock{overflow:hidden}
+
+/* =========================================================
+   SITE FOOTER (copied from favor.church: logo, social icons,
+   thin rule, copyright + campus links)
+   ========================================================= */
+.fc-footer{background:#000;color:#fff;font-family:var(--f-inter);font-weight:400;-webkit-font-smoothing:antialiased;text-align:center}
+.fc-footer a{color:#fff;text-decoration:none;transition:color .2s}
+.fc-footer__top{padding-top:100px}
+.fc-footer__logo{display:inline-block;vertical-align:top;line-height:0}
+.fc-footer__logo img{width:80px;height:88px}
+.fc-social{display:flex;flex-wrap:wrap;justify-content:center;margin:20px 0 0;padding:0;list-style:none}
+.fc-social a{display:grid;place-items:center;width:78px;height:78px;border-radius:10%;transition:transform .3s}
+.fc-social a:hover{transform:scale(1.1)}
+.fc-social svg{display:block;width:auto;height:26px;fill:currentColor}
+.fc-social .fc-kumu{width:26px;height:auto}
+.fc-footer__bottom{padding:25px 0}
+.fc-footer__rule{height:0;margin:15px 0 35px;border:0;border-top:1px solid rgba(255,255,255,.21)}
+.fc-footer__row{display:grid;grid-template-columns:1fr 1fr;align-items:start;max-width:1140px;margin:0 auto;padding:10px 0}
+.fc-footer__copy{margin:0 10px 14px;font-size:14px;line-height:21px}
+.fc-footer__campuses{margin:0 40px 14px 10px;color:#e6dcd0;font-size:16px;line-height:24px;letter-spacing:.5px}
+.fc-footer__campuses a{border-bottom:3px solid #fff}
+.fc-footer__copy a:hover,.fc-footer__campuses a:hover{color:#ffb428}
+
+@media (max-width:1024px){
+  .fc-menu-word{display:none}
+  .fc-social a{width:66px;height:66px}
+  .fc-social svg{height:22px}
+  .fc-social .fc-kumu{width:22px;height:auto}
+  .fc-footer__bottom{padding:30px 20px 0}
+  .fc-footer__row{padding-bottom:30px}
+}
+@media (max-width:767px){
+  .fc-bar{padding-right:20px}
+  .fc-campus{margin-left:10px;padding-left:10px}
+  .fc-campus__btn{gap:5px;font-size:11px}
+
+  .fc-footer__top{padding-top:150px}
+  .fc-footer__logo img{height:90px}
+  .fc-social a{width:52px;height:52px}
+  .fc-social svg{height:20px}
+  .fc-social .fc-kumu{width:20px;height:auto}
+  .fc-footer__bottom{padding:25px 20px 21px}
+  .fc-footer__row{grid-template-columns:1fr;margin:0 0 20px;padding:0}
+  .fc-footer__copy{margin:10px 0 34px}
+  .fc-footer__campuses{margin:0 0 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fc-menu,.fc-menu__scrim,.fc-menu__panel,.fc-campus__menu,.fc-campus__chev,.fc-social a{transition:none}
+}
 
 /* Sections whose content sits on the 1366px Canva frame */
 .s-hero,.s-details,.s-weekend,.s-stories,.s-faq{padding-inline:max(0px, calc((100% - calc(1366 * var(--u))) / 2))}
@@ -107,6 +209,10 @@ main > section{overflow-x:clip}
 
 .believe{position:relative;height:calc(594 * var(--u));overflow:hidden;background:#a98468 url(../images/believe-bg.jpg) center / cover no-repeat}
 .believe-text{position:relative;padding:calc(70 * var(--u)) calc(66 * var(--u)) 0 calc(51 * var(--u));font:400 calc(107 * var(--u))/.89 var(--f-slab);color:var(--cream);text-transform:uppercase;text-align:justify;text-align-last:left}
+/* Moving background: fades in over the still once it's actually playing; stays a still for reduced motion */
+.believe-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.believe-video.is-playing{opacity:1}
+@media (prefers-reduced-motion:reduce){.believe-video{display:none}}
 
 .lookup{display:flex;flex-direction:column;align-items:flex-start;margin-top:calc(127 * var(--u));font:400 calc(133 * var(--u))/1 var(--f-slab);color:var(--blue);text-transform:uppercase}
 .lookup-line{display:flex;align-items:center;justify-content:center;height:calc(145 * var(--u));padding-top:calc(4 * var(--u));background:var(--ink);white-space:nowrap}
@@ -118,6 +224,14 @@ main > section{overflow-x:clip}
 
 .video-embed{margin:calc(85 * var(--u)) 0 0 calc(96 * var(--u));width:calc(1199 * var(--u));aspect-ratio:1199/674;background:#1d1916}
 .video-embed iframe{width:100%;height:100%;border:0}
+/* Opened straight from a file, YouTube refuses to play embeds ("Error 153": it needs the site's web address).
+   js/main.js then swaps the player for this thumbnail, which opens the video on YouTube. The live site keeps the player. */
+.video-fallback{position:relative;display:block;width:100%;height:100%;overflow:hidden;color:var(--cream);text-decoration:none;container-type:inline-size}
+.video-fallback img{width:100%;height:100%;object-fit:cover}
+.video-fallback__play{position:absolute;left:50%;top:50%;width:clamp(52px, 9.5cqw, 112px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--yellow);box-shadow:0 8px 28px rgba(0,0,0,.35);transform:translate(-50%,-50%);transition:transform .2s ease}
+.video-fallback__play svg{width:40%;margin-left:8%;fill:var(--ink)}
+.video-fallback:hover .video-fallback__play,.video-fallback:focus-visible .video-fallback__play{transform:translate(-50%,-50%) scale(1.07)}
+.video-fallback__label{position:absolute;right:clamp(8px, 1.6cqw, 20px);bottom:clamp(8px, 1.6cqw, 20px);padding:.5em .9em;border-radius:999px;background:rgba(0,0,0,.7);font:700 clamp(11px, 1.45cqw, 17px)/1 var(--f-text)}
 
 /* =========================================================
    2. DETAILS
@@ -224,7 +338,9 @@ main > section{overflow-x:clip}
 .marquee--band{height:calc(159 * var(--u));--speed:34s;background:var(--peri) url(../images/band-pattern.svg) center / cover no-repeat}
 .band-logo{width:calc(198 * var(--u));height:calc(198 * var(--u));margin-right:calc(24.6 * var(--u))}
 
-.adventure img{width:calc(1370 * var(--u));max-width:none;height:auto;margin:calc(10 * var(--u)) auto 0}
+/* Lettering resized to fit inside the frame (Canva edit, Dec 11): same box, 93.7% size; the
+   bottom margin (it collapses with the calc(14 * var(--u)) above the lead) keeps everything below where it was. */
+.adventure img{width:calc(1366 * var(--u));max-width:none;height:auto;margin:calc(7.7 * var(--u)) auto calc(54.4 * var(--u))}
 .tickets-lead{margin-top:calc(14 * var(--u));padding-inline:calc(20 * var(--u));font:800 calc(32 * var(--u))/1.16 var(--f-sans)}
 .tickets-lead strong{font-weight:800;text-transform:uppercase}
 
@@ -342,7 +458,7 @@ main > section{overflow-x:clip}
   .s-tickets{padding-bottom:calc(64 * var(--u))}
   .marquee--band{height:calc(66 * var(--u))}
   .band-logo{width:calc(84 * var(--u));height:calc(84 * var(--u));margin-right:calc(12 * var(--u))}
-  .adventure img{width:100%;margin-top:calc(18 * var(--u))}
+  .adventure img{width:100%;margin:calc(18 * var(--u)) 0 0}
   .tickets-lead{margin-top:calc(20 * var(--u));font-size:calc(16 * var(--u))}
   .ticket-box{width:auto;height:auto;margin:calc(28 * var(--u)) calc(14 * var(--u)) 0;padding:calc(24 * var(--u)) calc(18 * var(--u)) calc(26 * var(--u))}
   .ticket-title{font-size:calc(30 * var(--u))}
