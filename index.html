@@ -210,12 +210,19 @@
 
     <p class="tickets-lead"><strong>Ready to be a part of it?</strong><br>Secure your child’s spot by completing the registration form below.</p>
 
-    <form class="ticket-box" id="ticket-form" aria-labelledby="tickets-title">
+    <!--
+      Ticket box = front end for the Favor Church events system (Event Tickets Plus + WooCommerce).
+      "Get tickets" sends the chosen quantities to events.favor.church, which continues the usual
+      flow there: attendee details, then checkout. Prices and availability load live from that system;
+      the amounts below are only a fallback. IDs: event 80568, Full ticket 80571, Partial ticket 80574.
+    -->
+    <form class="ticket-box" id="ticket-form" method="post" action="https://events.favor.church/event-cart"
+          data-api="https://events.favor.church/wp-json/tribe/tickets/v1/tickets/" data-post-id="80568" aria-labelledby="tickets-title">
       <h3 id="tickets-title" class="ticket-title">Tickets</h3>
 
-      <div class="ticket-row">
+      <div class="ticket-row" data-ticket-id="80571" data-label="Full">
         <span class="ticket-name">Full</span>
-        <span class="ticket-price">₱3,000.00</span>
+        <span class="ticket-price">₱3,500.00</span>
         <div class="stepper">
           <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Full ticket">-</button>
           <output class="step-count" aria-live="polite">0</output>
@@ -223,7 +230,7 @@
         </div>
       </div>
 
-      <div class="ticket-row">
+      <div class="ticket-row" data-ticket-id="80574" data-label="Partial">
         <span class="ticket-name">Partial</span>
         <span class="ticket-price">₱1,500.00</span>
         <div class="stepper">
@@ -233,9 +240,18 @@
         </div>
       </div>
 
+      <!-- Same hidden fields the events page sends from its own ticket form -->
+      <input type="hidden" name="tribe_tickets_saving_attendees" value="1">
+      <input type="hidden" name="tribe_tickets_ar" value="1">
+      <input type="hidden" name="tribe_tickets_ar_data" value="">
+      <input type="hidden" name="wootickets_process" value="1">
+      <input type="hidden" name="provider" value="Tribe__Tickets_Plus__Commerce__WooCommerce__Main">
+      <input type="hidden" name="attendee[optout]" value="1">
+
       <hr class="ticket-rule">
-      <a class="btn-tickets" id="get-tickets" href="#tickets">Get tickets</a>
+      <button type="submit" class="btn-tickets" id="get-tickets" aria-describedby="ticket-note">Get tickets</button>
     </form>
+    <p class="ticket-note" id="ticket-note" role="status" aria-live="polite"></p>
 
     <p class="welcome">We can’t wait to welcome them<br> to YTH Camp 2027!</p>
   </section>
