@@ -361,6 +361,12 @@ main > section{overflow-x:clip}
 .btn-tickets.is-loading{cursor:progress;opacity:.85;transform:none}
 .ticket-note{margin:calc(16 * var(--u)) auto 0;padding-inline:calc(20 * var(--u));font:800 calc(28 * var(--u))/1.2 var(--f-sans);color:var(--brown)}
 .ticket-note:empty{display:none}
+/* Next step after "Get tickets": same type and square shape as the ticket box, in the ink + yellow pairing of the section labels */
+.btn-consent{display:flex;align-items:center;justify-content:center;gap:calc(20 * var(--u));width:calc(1008 * var(--u));min-height:calc(91 * var(--u));margin:calc(24 * var(--u)) auto 0;padding:calc(14 * var(--u)) calc(36 * var(--u));background:var(--ink);color:var(--yellow);font:900 calc(34 * var(--u))/1.05 var(--f-sans);letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;transition:background-color .15s,transform .15s}
+.btn-consent:hover{background-color:var(--brown);transform:translateY(-2px)}
+.btn-consent:focus-visible{outline-color:var(--ink)}
+.btn-consent span{text-wrap:balance}
+.btn-consent-icon{flex:none;width:calc(38 * var(--u));height:calc(38 * var(--u));fill:none;stroke:currentColor;stroke-width:2.6}
 
 .welcome{width:calc(936 * var(--u));margin:calc(56 * var(--u)) auto 0;font:400 calc(49 * var(--u))/.94 var(--f-slab);text-transform:uppercase}
 
@@ -469,6 +475,8 @@ main > section{overflow-x:clip}
   .ticket-note{font-size:calc(16 * var(--u))}
   .ticket-rule{position:static;width:auto;margin:calc(22 * var(--u)) 0;border-top-width:2px}
   .btn-tickets{position:static;width:100%;height:calc(56 * var(--u));font-size:calc(26 * var(--u))}
+  .btn-consent{width:auto;min-height:calc(56 * var(--u));margin:calc(16 * var(--u)) calc(14 * var(--u)) 0;padding:calc(12 * var(--u)) calc(18 * var(--u));gap:calc(12 * var(--u));font-size:calc(19 * var(--u));line-height:1.1}
+  .btn-consent-icon{width:calc(24 * var(--u));height:calc(24 * var(--u))}
   .welcome{width:auto;margin:calc(34 * var(--u)) calc(20 * var(--u)) 0;font-size:calc(24 * var(--u))}
   .welcome br{display:none}
 
