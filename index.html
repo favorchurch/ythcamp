@@ -1,29 +1,299 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YTH CAMP WEBISTE - LAYOUT | Favor Generations</title>
-  <meta name="description" content="YTH Camp website layout by Favor Generations — May 7–9 · Rizal Recreational Center · Junior & Senior Highschool." />
-  <style>
-    body {
-      margin: 0;
-      background: #f4f2ec;
-      padding: 0;
-    }
-    .embed-wrap { width: 100%; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YTH Camp 2027 | More Than Just a Camp</title>
+  <meta name="description" content="YTH Camp: a three-day experience for grades 7–12 at Rizal Recreational Center, May 7–9. Grow in faith, build meaningful friendships, and discover who God has called you to be.">
+  <meta property="og:title" content="YTH Camp 2027 | More Than Just a Camp">
+  <meta property="og:description" content="A three-day camp for junior and senior highschoolers, May 7–9 at Rizal Recreational Center.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/about.jpg">
+  <meta name="theme-color" content="#4d3d35">
+  <link rel="preload" href="fonts/patua-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/logo-hero.png" as="image">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <div class="embed-wrap">
-    <div style="position: relative; width: 100%; height: 0; padding-top: 892.7526%;
- padding-bottom: 0; margin: 0; overflow: hidden; will-change: transform;">
-      <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
-        src="https://www.canva.com/design/DAHbhS1C2kE/X5SqhaPdVff-DDZtzcUrIw/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-      </iframe>
-    </div>
-  </div>
+<main>
 
+  <!-- ============ 1. HERO / INTRO ============ -->
+  <section class="s-hero" aria-labelledby="hero-title">
+    <div class="card">
+
+      <div class="collage">
+        <figure class="ph c-p1"><img src="images/hero-1.jpg" alt="Campers worshipping during a session" width="647" height="238"></figure>
+        <figure class="ph c-p2"><img src="images/hero-2.jpg" alt="The worship band leading campers" width="540" height="239"></figure>
+        <figure class="ph c-p3"><img src="images/hero-3.jpg" alt="A crowd of campers with hands raised" width="647" height="248"></figure>
+        <figure class="ph c-p4"><img src="images/hero-4.jpg" alt="Campers huddled together" width="333" height="416"></figure>
+
+        <span class="c-word c-more" aria-hidden="true">More</span>
+        <span class="c-word c-than" aria-hidden="true">Than</span>
+        <span class="c-word c-just" aria-hidden="true">Just<br>a</span>
+        <span class="c-word c-camp" aria-hidden="true">Camp!</span>
+
+        <h1 id="hero-title" class="c-logo">
+          <span class="visually-hidden">YTH Camp: more than just a camp!</span>
+          <img src="images/logo-hero.png" alt="" width="920" height="633">
+        </h1>
+      </div>
+
+      <div class="marquee marquee--strip" aria-hidden="true">
+        <div class="marquee-track">
+          <img class="strip-logo" src="images/logo-strip.png" alt="" width="432" height="288">
+          <img class="strip-logo" src="images/logo-strip.png" alt="" width="432" height="288">
+          <img class="strip-logo" src="images/logo-strip.png" alt="" width="432" height="288">
+          <img class="strip-logo" src="images/logo-strip.png" alt="" width="432" height="288">
+          <img class="strip-logo" src="images/logo-strip.png" alt="" width="432" height="288">
+          <img class="strip-logo" src="images/logo-strip.png" alt="" width="432" height="288">
+          <img class="strip-logo" src="images/logo-strip.png" alt="" width="432" height="288">
+          <img class="strip-logo" src="images/logo-strip.png" alt="" width="432" height="288">
+        </div>
+      </div>
+
+      <div class="about">
+        <p class="about-text">A three-day experience designed to help highschoolers grow in their faith, build meaningful friendships, &amp; discover more of who God has called them to be.</p>
+        <figure class="ph about-photo"><img src="images/about.jpg" alt="Campers smiling and posing together" width="606" height="425" loading="lazy"></figure>
+      </div>
+
+      <figure class="ph crowd"><img src="images/crowd-strip.jpg" alt="Campers in white shirts during an activity" width="1074" height="179" loading="lazy"></figure>
+
+      <div class="believe">
+        <p class="believe-text">We believe these three days can be the beginning of something much bigger.</p>
+      </div>
+    </div>
+
+    <h2 class="lookup">
+      <span class="lookup-line l1">Take a look</span>
+      <span class="lookup-line l2">at what</span>
+      <span class="lookup-line l3 is-yellow">YTH Camp</span>
+      <span class="lookup-line l4">is all about!</span>
+    </h2>
+
+    <div class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/xZtFVWzOPl8" title="YTH Camp video" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- ============ 2. EVENT DETAILS ============ -->
+  <section class="s-details" aria-label="Camp details">
+    <div class="details">
+      <img class="d-watermark" src="images/type/details-watermark.svg" alt="" width="1366" height="1039">
+
+      <p class="d-item d-venue">
+        <img class="d-icon d-pin" src="images/icon-pin.svg" alt="" width="41" height="61">
+        <span>Rizal<br>Recreational<br>Center</span>
+      </p>
+      <figure class="ph d-photo1"><img src="images/venue-1.jpg" alt="The pool at Rizal Recreational Center" width="941" height="540" loading="lazy"></figure>
+      <p class="d-item d-grades">For grades<br>7-12</p>
+      <p class="d-item d-date">
+        <img class="d-icon d-cal" src="images/icon-calendar.svg" alt="" width="66" height="69">
+        <span>May 7-9</span>
+      </p>
+      <p class="d-item d-level">Junior &amp; Senior<br>Highschool</p>
+      <figure class="ph d-photo2"><img src="images/venue-2.jpg" alt="The grounds of Rizal Recreational Center" width="768" height="312" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- ============ 3. WHAT TO EXPECT ============ -->
+  <section class="s-weekend" aria-labelledby="weekend-title">
+    <h2 id="weekend-title" class="weekend-title">
+      <span class="visually-hidden">A weekend full of purpose, connection, and fun</span>
+      <span class="weekend-kicker" aria-hidden="true">A weekend<br>full of</span>
+      <img class="weekend-big" src="images/type/purpose.svg" alt="" width="1370" height="687">
+    </h2>
+    <div class="weekend-intro">
+      <p class="weekend-lead">There's more to YTH Camp than just a<br> change of scenery!</p>
+      <p>We've put together a weekend filled with meaningful experiences that will encourage teens to grow, connect, and have fun along the way.</p>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar pillar--left">
+        <div class="pillar-card">
+          <figure class="ph"><img src="images/weekend-1.jpg" alt="Campers worshipping on stage" width="632" height="431" loading="lazy"></figure>
+          <figure class="ph"><img src="images/weekend-2.jpg" alt="Worship night under blue lights" width="632" height="432" loading="lazy"></figure>
+        </div>
+        <h3>Worship &amp;<br>Encounters</h3>
+        <p>Sessions filled with praise and worship, hear God's Word, and deepen their personal relationship with Jesus.</p>
+      </article>
+      <article class="pillar pillar--center">
+        <div class="pillar-card">
+          <figure class="ph"><img src="images/weekend-3.jpg" alt="A big group of campers cheering" width="633" height="431" loading="lazy"></figure>
+          <figure class="ph"><img src="images/weekend-4.jpg" alt="Campers sitting together and smiling" width="633" height="432" loading="lazy"></figure>
+        </div>
+        <h3>Friendships &amp;<br>Community</h3>
+        <p>A chance to meet new people, build genuine friendships, and find a community where they belong.</p>
+      </article>
+      <article class="pillar pillar--right">
+        <div class="pillar-card">
+          <figure class="ph"><img src="images/weekend-5.jpg" alt="Campers posing for a group photo" width="633" height="431" loading="lazy"></figure>
+          <figure class="ph"><img src="images/weekend-6.jpg" alt="Campers listening during a session" width="633" height="432" loading="lazy"></figure>
+        </div>
+        <h3>Faith &amp;<br>Growth</h3>
+        <p>Practical and meaningful conversations that encourage students to live out their faith beyond camp.</p>
+      </article>
+    </div>
+
+    <div class="schedule" id="schedule">
+      <h2 class="schedule-title">Schedule</h2>
+      <p class="schedule-soon">To be<br>released soon</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. STORIES ============ -->
+  <section class="s-stories" aria-labelledby="stories-title">
+    <h2 id="stories-title" class="memories">
+      <span class="visually-hidden">More than memories</span>
+      <span class="mem-line mem-more" aria-hidden="true">More</span>
+      <span class="mem-line mem-than" aria-hidden="true">Than</span>
+      <span class="mem-line mem-memories" aria-hidden="true"><img src="images/type/memories.svg" alt="" width="1166" height="210"></span>
+    </h2>
+    <div class="stories-intro">
+      <p class="stories-lead">Every camp experience is different, but the impact lasts after the weekend ends.</p>
+      <p>From new friendships to personal breakthroughs and deeper encounters with God, hear the stories of students whose lives have been touched through YTH Camp!</p>
+    </div>
+
+    <h3 class="stories-heading sh-1">Real<br>stories.</h3>
+    <article class="story story--1">
+      <figure class="story-photo">
+        <div class="ph"><img src="images/story-jacel.jpg" alt="Jacel taking a selfie with a friend at camp" width="603" height="756" loading="lazy"></div>
+        <img class="story-arrow" src="images/arrow-jacel.svg" alt="" width="69" height="104">
+        <figcaption class="story-name"><span class="visually-hidden">Jacel</span><img src="images/type/name-jacel.svg" alt="" width="204" height="99"></figcaption>
+      </figure>
+      <blockquote class="story-text"><p>I had been feeling distant from God and disconnected from the community, but camp truly refreshed me. I found myself connecting with others again, responding to God during altar calls, and genuinely enjoying every moment. I even decided to start serving in youth! So grateful for this experience and for the people who never stopped walking alongside me.</p></blockquote>
+    </article>
+
+    <h3 class="stories-heading sh-2">Real<br>.experiences</h3>
+    <article class="story story--2">
+      <figure class="story-photo">
+        <div class="ph"><img src="images/story-dave.jpg" alt="Dave with friends by the pool at camp" width="583" height="733" loading="lazy"></div>
+        <img class="story-arrow" src="images/arrow-dave.svg" alt="" width="96" height="81">
+        <figcaption class="story-name"><span class="visually-hidden">Dave</span><img src="images/type/name-dave.svg" alt="" width="184" height="89"></figcaption>
+      </figure>
+      <blockquote class="story-text"><p>A big win for me was being able to open my heart and receive from God. Even though I struggled with English and understanding the church and the Bible, I really pushed myself to learn and participate in the activities. I’m grateful that I got to genuinely enjoy God’s presence and experience Him in a new way. Truly, only God can do it talaga!</p></blockquote>
+    </article>
+
+    <h3 class="stories-heading sh-3">Lasting impact</h3>
+    <article class="story story--3">
+      <figure class="story-photo">
+        <div class="ph"><img src="images/story-elie.jpg" alt="Elie with a friend at camp" width="605" height="759" loading="lazy"></div>
+        <img class="story-arrow" src="images/arrow-elie.svg" alt="" width="92" height="106">
+        <figcaption class="story-name"><span class="visually-hidden">Elie</span><img src="images/type/name-elie.svg" alt="" width="178" height="107"></figcaption>
+      </figure>
+      <blockquote class="story-text"><p>I experienced freedom from Day 1 and finally got to process things from my past, especially with my family. I spoke in tongues for the first time during an early morning devo and realized that it was a gift from God, not a skill I had to learn. God has also been giving me visions of evangelizing and praying for people, even though approaching others has always been difficult for me. It’s amazing to see how God is transforming even the way I dream and imagine things. So grateful for everything He has been revealing to me!</p></blockquote>
+    </article>
+  </section>
+
+  <!-- ============ 5. TICKETS ============ -->
+  <section class="s-tickets" id="tickets" aria-labelledby="adventure-title">
+    <div class="marquee marquee--band" aria-hidden="true">
+      <div class="marquee-track">
+        <img class="band-logo" src="images/logo-band.png" alt="" width="324" height="324">
+        <img class="band-logo" src="images/logo-band.png" alt="" width="324" height="324">
+        <img class="band-logo" src="images/logo-band.png" alt="" width="324" height="324">
+        <img class="band-logo" src="images/logo-band.png" alt="" width="324" height="324">
+        <img class="band-logo" src="images/logo-band.png" alt="" width="324" height="324">
+        <img class="band-logo" src="images/logo-band.png" alt="" width="324" height="324">
+        <img class="band-logo" src="images/logo-band.png" alt="" width="324" height="324">
+        <img class="band-logo" src="images/logo-band.png" alt="" width="324" height="324">
+      </div>
+    </div>
+
+    <h2 id="adventure-title" class="adventure">
+      <span class="visually-hidden">Their next big adventure starts here</span>
+      <img src="images/type/adventure.svg" alt="" width="1370" height="613">
+    </h2>
+
+    <p class="tickets-lead"><strong>Ready to be a part of it?</strong><br>Secure your child’s spot by completing the registration form below.</p>
+
+    <form class="ticket-box" id="ticket-form" aria-labelledby="tickets-title">
+      <h3 id="tickets-title" class="ticket-title">Tickets</h3>
+
+      <div class="ticket-row">
+        <span class="ticket-name">Full</span>
+        <span class="ticket-price">₱3,000.00</span>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Full ticket">-</button>
+          <output class="step-count" aria-live="polite">0</output>
+          <button type="button" class="step-btn" data-step="1" aria-label="Add one Full ticket">+</button>
+        </div>
+      </div>
+
+      <div class="ticket-row">
+        <span class="ticket-name">Partial</span>
+        <span class="ticket-price">₱1,500.00</span>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Partial ticket">-</button>
+          <output class="step-count" aria-live="polite">0</output>
+          <button type="button" class="step-btn" data-step="1" aria-label="Add one Partial ticket">+</button>
+        </div>
+      </div>
+
+      <hr class="ticket-rule">
+      <a class="btn-tickets" id="get-tickets" href="#tickets">Get tickets</a>
+    </form>
+
+    <p class="welcome">We can’t wait to welcome them<br> to YTH Camp 2027!</p>
+  </section>
+
+  <!-- ============ 6. FAQS ============ -->
+  <section class="s-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="faq-title">FAQs</h2>
+
+    <div class="faq-list">
+      <details class="faq" open>
+        <summary>Who will be supervising the students?</summary>
+        <div class="faq-a">
+          <p>Our Favor Youth staff and designated youth leaders will look after the students throughout the camp. Each student will be assigned to a group with a leader they can go to if they need help or have a question.</p>
+          <p class="faq-contact"><strong>Feel free to contact our Youth Staff for questions or concerns:</strong><br>
+            • Fiona Jacob - <a href="tel:+639776005570">09776005570</a> | <a href="mailto:fiona.jacob@favor.church">fiona.jacob@favor.church</a><br>
+            • Pranav Sadhwani - <a href="tel:+639175468888">09175468888</a> | <a href="mailto:pranav.sadhwani@favor.church">pranav.sadhwani@favor.church</a></p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Will there be medical staff at camp?</summary>
+        <div class="faq-a"><p>There will be on-site medical staff who will be available. Please let us know on the registration form about any allergies, medication, or health needs your teen has so our team can prepare.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>Who can parents contact with a concern or in an emergency?</summary>
+        <div class="faq-a"><p>You may contact your child's Connect Leader for any questions or concerns and for medical emergencies, you may reach out to our Youth Staff/coordinators.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>What are the rules around curfew and moving around camp?</summary>
+        <div class="faq-a"><p>Teens are expected to stay in designated camp areas and check with their leader before leaving an activity or going back to their rooms. Lights off will be at 11PM, and everyone should be back in their assigned rooms by then.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>What’s included in the camp fee?</summary>
+        <div class="faq-a"><p>The camp fee covers overnight accommodation, transportation, meals from Friday dinner through Sunday breakfast, camp sessions and activities, and camp kits.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>Are there any extra expenses?</summary>
+        <div class="faq-a"><p>There will be no extra expenses outside of the camp fee. If your teen would like to buy optional snacks, they can bring a little spending money.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>How can I get in touch with my teen during camp?</summary>
+        <div class="faq-a"><p>You may check our schedule for the teens' free time during yth camp, but if you need to reach your teen during a session or activity, you may text/call them as well, and our team will help you get in touch.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>Will parents receive updates during camp?</summary>
+        <div class="faq-a"><p>Yes! We’ll send updates through our Viber community channel, including when everyone arrives at the venue and when to expect them back for pick-up. We’ll share how to receive these updates before camp.</p></div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/main.js" defer></script>
 </body>
 </html>
